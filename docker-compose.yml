@@ -1,0 +1,18 @@
+version: "3.8"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: inotek-bpp-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: inotek_bpp
+      POSTGRES_USER: inotek
+      POSTGRES_PASSWORD: inotek_password
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
